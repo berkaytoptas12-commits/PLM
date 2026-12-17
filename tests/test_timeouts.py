@@ -38,7 +38,7 @@ def test_an_organization_file_of_an_earlier_version_gets_the_new_wait(tmp_path, 
     share.mkdir()
     old = Config()
     for svc in (old.llm, old.vision, old.embedding, old.reranker):
-        svc.timeout = LEGACY_TIMEOUT          # what every export before 0.15.4 wrote
+        svc.timeout = LEGACY_TIMEOUT          # what every STU export before 0.15.4 wrote
     old.reranker.timeout = 600.0              # a value an admin chose
     org.save(share, old)
     saved = yaml.safe_load((share / org.ORG_FILE).read_text(encoding="utf-8"))

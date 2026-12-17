@@ -116,7 +116,7 @@ def test_a_slow_log_does_not_turn_a_finished_answer_into_a_stopped_one(client, c
 
 
 def _old_file(path, rows):
-    """A file as written up to 0.15.5: toplam_token = prompt + generated."""
+    """A file as written by Sayısal Tasarım Uzmanı up to 0.15.5: toplam_token = prompt + generated."""
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = [";".join(OLD_COLUMNS)] + [";".join(str(r.get(c, "")) for c in OLD_COLUMNS) for r in rows]
     path.write_bytes(("\ufeff" + "\r\n".join(lines) + "\r\n").encode("utf-8"))

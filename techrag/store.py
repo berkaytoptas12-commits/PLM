@@ -666,10 +666,10 @@ class Store:
     # ------------------------------------------------------------ indexing quality
     @staticmethod
     def _relink_published_quality(con: sqlite3.Connection) -> int:
-        """A library published before 0.13.2 kept the quality records of folder documents under their old key
-        ("@<folder id>/<path>") while the documents got their path inside the package: the report then said
-        "no quality info" for every such document. The records are linked to their documents again - only when
-        it is certain: the record's folder no longer exists, exactly one record and exactly one document without
+        """A library published by Sayısal Tasarım Uzmanı before 0.13.2 kept the quality records of folder documents
+        under their old key ("@<folder id>/<path>") while the documents got their path inside the package: the report
+        then said "no quality info" for every such document. The records are linked to their documents again - only
+        when it is certain: the record's folder no longer exists, exactly one record and exactly one document without
         a record have that relative path, and the record's title (and page count) are the document's. Nothing is
         deleted; a record that cannot be matched stays as it is."""
         if not con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='doc_quality'").fetchone():

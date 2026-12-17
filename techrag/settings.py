@@ -123,7 +123,7 @@ def load_user_settings() -> dict:
                     section[k] = decrypt_secret(section[k], (name, k))
     ui = raw.get("ui")
     if isinstance(ui, dict) and ui.get("theme") == "yellow":
-        ui["theme"] = "dark"   # 0.15.1-0.15.2's third theme (yellow-black) became the dark theme
+        ui["theme"] = "dark"   # STU 0.15.1-0.15.2's third theme (yellow-black) became the dark theme
     return upgrade_timeouts(raw)   # the old 5-minute default, if an earlier version saved it
 
 

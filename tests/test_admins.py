@@ -1,4 +1,4 @@
-"""Admin rights (0.15.7): the organization settings name the users who may use Admin ("admins:" in
+"""Admin rights: the organization settings name the users who may use Admin ("admins:" in
 PLMUzmani.kurum-ayarlari.yaml).
 Names match without the domain part and letter case; no list means everyone (as before); only the organization file
 sets the list; the server refuses Admin's operations to the others while the Settings window, asking and the user's

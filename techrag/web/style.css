@@ -479,7 +479,7 @@ button.btn-stop { background: var(--bad); border-color: var(--bad); }
 .timing-detail .calls { margin-top: 6px; color: var(--muted); }
 .notice.stopped { color: var(--warn); }
 
-/* Admin rights (0.15.7): for a user not in the organization's admin list the Admin button is locked; the reason shows
+/* Admin rights: for a user not in the organization's admin list the Admin button is locked; the reason shows
    on hover, on keyboard focus and on a click (touch screens) */
 .admin-wrap { position: relative; display: inline-flex; }
 #btn-admin.locked { color: var(--muted); border-style: dashed; cursor: not-allowed; opacity: 1; pointer-events: none; }

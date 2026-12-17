@@ -5,6 +5,10 @@
 > alanları (`techrag/resources/domains.yaml`), örnek soru setleri ve cevap kuralları henüz Sayısal Tasarım
 > Uzmanı'ndaki gibidir (donanım arayüz standartları); aşağıdaki anlatım ve örnekler de onlara göredir. PLM
 > (ürün yaşam döngüsü yönetimi) dokümanlarına uyarlama sonraki sürümlerde yapılacak.
+>
+> PLM Uzmanı'nın sürüm numaraları 0.1.0'dan başlar. Aşağıda geçen eski sürüm numaraları (ör. "0.1.x ile indekslenmiş
+> kütüphane", "0.13.2'den önce") aksi yazmadıkça Sayısal Tasarım Uzmanı'nındır: o uygulamanın oluşturduğu bir
+> kütüphane veya dosya PLM Uzmanı'nda açıldığında ne olacağını anlatırlar.
 
 Kullanıcının arayüz/standart sorularını (ARINC, JEDEC DDR, PCIe, Ethernet, DisplayPort, USB, RS-422, I²C,
 genel tasarım standartları …) **yalnızca yüklü dokümanlardan** cevaplayan, her ifadeyi **[n] atfıyla kaynağına**
@@ -382,10 +386,9 @@ bekleme (`max_retries`, `max_retry_wait`). Eşzamanlılık sınırlıdır (`embe
 
 ### 3.3 İndeksleme kalite raporu
 
-**Admin › Ortak kütüphane › İndeksleme kalite raporu** (veya indeksleme bittiğinde iş kutusundaki "Kalite raporu")
-raporu açar. Rapor
-indekste kalıcıdır (yeniden açılışta kaybolmaz) ve **indekslemenin ne yaptığını** anlatır; cevap doğruluğu ölçüsü
-değildir.
+**Admin › Ortak kütüphane › İndeksleme kalite raporu** (veya indeksleme bittiğinde iş kutusundaki "Kalite raporu";
+Admin yetkisi olanlara) raporu açar. Rapor indekste kalıcıdır (yeniden açılışta kaybolmaz) ve **indekslemenin ne
+yaptığını** anlatır; cevap doğruluğu ölçüsü değildir.
 
 * **Son çalıştırma özeti:** işlenen (yeni/güncellenen), değişmediği için atlanan, yeniden kullanılan (taşınmış/kopya),
   kısmen işlenen, başarısız, erişilemeyen ve kaynağı olmayan belge sayıları; VLM için incelenen sayfa (kaçı
@@ -524,11 +527,11 @@ ortak kütüphane salt-okunur açılmış olsa da çalışır.
 Üst çubuktaki **Admin** düğmesi, normal bir sorunun gerektirmediği her şeyin toplandığı pencereyi açar (dört sekme:
 Ortak kütüphane, Ayarlar, Değerlendirme, Kullanım günlüğü).
 
-**Admin yetkisi (0.15.7):** Admin'i kimlerin kullanabileceği kurum ayarlarında yazar (bkz. 2.4, "Admin yetkisi olan
-kullanıcı adları"). Liste boşsa ya da kurum ayarı yoksa herkes kullanır (0.15.6'ya kadar olduğu gibi); yeni sürümü
-dağıtmak kimseyi kilitlemez. Listede olmayan bir kullanıcıda Admin düğmesi **🔒 kilitli** ve tıklanamaz durur; üzerine
-gelince "Admin yetkiniz yok. Yetki için yöneticinize başvurun." yazar. **Ayarlar** penceresi (API anahtarı, sohbet
-modelleri, tema, bildirim, kişisel dosyalar, düşünme ve aramalar) herkese açık kalır.
+**Admin yetkisi:** Admin'i kimlerin kullanabileceği kurum ayarlarında yazar (bkz. 2.4, "Admin yetkisi olan
+kullanıcı adları"). Liste boşsa ya da kurum ayarı yoksa herkes kullanır; uygulamayı dağıtmak kimseyi kilitlemez.
+Listede olmayan bir kullanıcıda Admin düğmesi **🔒 kilitli** ve tıklanamaz durur; üzerine gelince "Admin yetkiniz
+yok. Yetki için yöneticinize başvurun." yazar. **Ayarlar** penceresi (API anahtarı, sohbet modelleri, tema, bildirim,
+kişisel dosyalar, düşünme ve aramalar) herkese açık kalır.
 * Kullanıcı, uygulamanın çalıştığı **Windows hesabının adıyla** tanınır (Windows'a sorulur; `USERNAME` ortam değişkenine
   bakılmaz). Alan adı ve büyük-küçük harf dikkate alınmaz: `ŞİRKET\ahmet`, `ahmet@sirket.local` ve `Ahmet` aynı
   kişidir. Başka bir bilgisayardaki aynı adlı yerel hesap da aynı kişi sayılır.
@@ -537,6 +540,9 @@ modelleri, tema, bildirim, kişisel dosyalar, düşünme ve aramalar) herkese a�
 * Kontrol sunucu tarafında da yapılır: listede olmayan bir kullanıcının Admin işlemleri (ortak kütüphane, Admin ›
   Ayarlar'daki ayarlar, kurum ayarlarını kaydetme, değerlendirme, kullanım günlüğü) reddedilir. Ayarlar penceresinden
   yalnızca o pencerenin ayarları değiştirilebilir.
+* Admin'in dışında Admin işlemine götüren yerler de listede olmayan kullanıcıya gösterilmez: eksik belgeler bandındaki
+  **Eksik belgeleri kaldır** bağlantısı, "eski indeks" bandındaki Admin yönlendirmesi ve indeksleme kutusunda iş
+  bitince çıkan **Kalite raporunu aç** düğmesi (kişisel dosyalar indekslenince de çıkar; kalite raporu Admin'indir).
 * Bu, ortak ayarların yetkisiz ya da kazayla değiştirilmesini önler. Uygulama kullanıcının kendi bilgisayarında, kendi
   hesabıyla çalıştığı için bunu bilerek aşmaya çalışan birine karşı bir duvar değildir: ortak kütüphaneyi ve kurum
   ayarları dosyasını asıl koruyan, o klasörlere kimin yazabildiğidir (klasör izinlerini buna göre verin).
@@ -563,14 +569,14 @@ Sekmeler:
   süresi, **toplam token** (modellerin o soru için ürettiği metin, düşünme dahil; cevabın altındaki **Süre** dökümündeki
   "Toplam" ile aynı sayı) ve model çağrısı sayısıyla (sunucu token bildirmiyorsa tahmini olduğu belirtilir) seçilen
   klasörde **kullanıcı başına bir CSV dosyasına** (`<kullanıcı>.csv`; UTF-8, `;` ayraçlı, Excel'de doğrudan açılır)
-  eklenir. 0.15.5'e kadar yazılmış bir dosya (istem, üretilen ve düşünme token sütunlarıyla) o kullanıcının bir sonraki
-  sorusunda bir kez yeni biçime çevrilir: önce aynı klasöre `<kullanıcı>.csv.yedek` kopyası bırakılır, eski satırların
-  toplamı yeni ölçüye (üretilen token) çevrilir. Dosya o sırada Excel'de açıksa çevirme sonraki soruya kalır; satır
-  dosyanın eski biçiminde eklenir, sütunlar kaymaz. **Cevap metni yazılmaz.** Klasör bir ağ klasörü olabilir: her bilgisayar yalnızca
-  kendi kullanıcısının dosyasına ekleme yaptığı için kullanıcılar birbirinin dosyasına yazmaz. Klasöre
-  yazılamazsa (ağ kapalı) kayıt yerel ayarlar klasörüne (`usage_local`) yazılır ve Admin'de uyarı görünür.
-  Sekmede kullanıcı başına soru sayısı, toplam token ve **soru başına ortalama** özetlenir. Varsayılan klasör `%APPDATA%\PLMUzmani\usage`;
-  günlük kapatılabilir.
+  eklenir. Sayısal Tasarım Uzmanı'nın 0.15.5'e kadar yazdığı bir dosya (istem, üretilen ve düşünme token sütunlarıyla) o
+  kullanıcının bir sonraki sorusunda bir kez yeni biçime çevrilir: önce aynı klasöre `<kullanıcı>.csv.yedek` kopyası
+  bırakılır, eski satırların toplamı yeni ölçüye (üretilen token) çevrilir. Dosya o sırada Excel'de açıksa çevirme
+  sonraki soruya kalır; satır dosyanın eski biçiminde eklenir, sütunlar kaymaz. **Cevap metni yazılmaz.** Klasör bir ağ
+  klasörü olabilir: her bilgisayar yalnızca kendi kullanıcısının dosyasına ekleme yaptığı için kullanıcılar birbirinin
+  dosyasına yazmaz. Klasöre yazılamazsa (ağ kapalı) kayıt yerel ayarlar klasörüne (`usage_local`) yazılır ve Admin'de
+  uyarı görünür. Sekmede kullanıcı başına soru sayısı, toplam token ve **soru başına ortalama** özetlenir. Varsayılan
+  klasör `%APPDATA%\PLMUzmani\usage`; günlük kapatılabilir.
 
 ---
 
@@ -662,7 +668,7 @@ Sekmeler:
   doğrulamaz). Kaynakta yazan bilgi ile mühendislik yorumu ayrı bölümlerde kalır.
 * **Cevap akışı:** taslak, "doğrulanmamış" etiketli katlanmış bir alanda ilerleme olarak görünür. Modelin
   düşünmesi, kapsam satırı, araç çağrıları ve aranan belgeler sohbette gösterilmez; **Ayarlar** penceresinin en
-  altındaki **Düşünme ve aramalar** bölümünde (0.15.6'ya kadar Admin'in bir sekmesiydi), bu oturumdaki her soru için
+  altındaki **Düşünme ve aramalar** bölümünde, bu oturumdaki her soru için
   açılır-kapanır bölümlerde durur: **Düşünme** (modelin düşünme metni) ve **Aranan belgeler** (araç çağrıları ve modele
   verilen kaynaklar, atıf yapılanlar işaretli). Doğrulama bitince yalnızca doğrulanmış ifadelerden
   kurulan son cevap gösterilir. Kaynak listesi (atıf düğmeleri) de cevapla birlikte gelir; cevap yazılırken bulunan

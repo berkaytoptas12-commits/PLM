@@ -91,7 +91,8 @@ class AuthConfig:
 # before the first word, or a pause between two parts of a streamed answer. 15 minutes, so a busy server is waited
 # for. Connecting is separate and stays short (techrag.api), so an unreachable server is still reported at once.
 REQUEST_TIMEOUT = 900.0
-LEGACY_TIMEOUT = 300.0   # the default up to 0.15.3: written into exported organization files, read as REQUEST_TIMEOUT
+# Sayısal Tasarım Uzmanı's default up to 0.15.3: in organization files it exported, read as REQUEST_TIMEOUT
+LEGACY_TIMEOUT = 300.0
 
 
 def upgrade_timeouts(data: dict) -> dict:
@@ -302,7 +303,7 @@ class UIConfig:
     notify: bool = True             # desktop: a Windows notification when an answer is ready while the window is
                                     # minimized, hidden or behind other windows
     theme: str = "dark"             # dark (default) | light - the user's own choice (Ayarlar), never an
-                                    # organization setting; the former "yellow" (0.15.1-0.15.2) reads as dark
+                                    # organization setting; the former "yellow" (STU 0.15.1-0.15.2) reads as dark
 
 
 @dataclass

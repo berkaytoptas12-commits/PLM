@@ -1,4 +1,48 @@
-## Sayısal Tasarım Uzmanı — Windows masaüstü uygulaması
+## PLM Uzmanı — Windows masaüstü uygulaması
+
+### 0.1.0 — ilk sürüm
+PLM Uzmanı'nın ilk sürümü. Sayısal Tasarım Uzmanı 0.15.7'nin kaynak kodundan başlatıldı (Süreç Uzmanı'nın yaptığı
+gibi); arama, cevaplama, doğrulama, Admin yetkisi ve arayüz aynen devralındı.
+- **Ad:** pencere başlığı, simge menüsü, iletiler ve belgeler **PLM Uzmanı**. Dosyalar: `PLMUzmani-portable.exe` ve
+  `PLMUzmani-win64.zip` (içinde `PLMUzmani.exe`); Görev Yöneticisi ve dosya özellikleri uygulamayı "PLM Uzmanı"
+  olarak gösterir.
+- **Simge:** "Yapay Zeka Asistanları" simgelerinin kömür grisi dairesi ve bronz kenarı üzerinde, dört aşama düğümlü
+  bir yaşam döngüsü halkasının ortasında bronz bir küp. Masaüstündeki simge ve exe'nin simgesi (Dosya Gezgini, görev
+  çubuğu, pencere başlığı, bildirimler) bu resimdir (`techrag/resources/plm.png`).
+- **Sayısal Tasarım Uzmanı ve Süreç Uzmanı ile aynı bilgisayarda, aynı anda çalışır** ve onların hiçbir şeyini
+  kullanmaz (README §2.3.1):
+  - Ayarlar, API anahtarları, kütüphane, sohbetler ve günlük `PLMUzmani` klasörlerinde (`%APPDATA%\PLMUzmani`,
+    `%USERPROFILE%\PLMUzmani\library`); diğer ikisinin klasörleri (`SayisalTasarimUzmani`, eski `TechRAG`,
+    `SurecUzmani`) kullanılmaz.
+  - Tek örnek kilidi, simge penceresi ve "sohbeti aç" iletisi uygulamanın kendi adını taşır: birini açmak
+    diğerlerinin penceresini öne getirmez.
+  - Simge ilk açılışta sağ altta, Süreç Uzmanı'nın simgesinin hemen solunda belirir (Süreç Uzmanı'nınki de Sayısal
+    Tasarım Uzmanı'nınkinin solundadır); üçü üst üste binmez. Sürüklenen simgenin yeri her uygulamada ayrı
+    hatırlanır.
+  - Ortam değişkenleri `PLMUZMANI_*` (`PLMUZMANI_ORG_SETTINGS`, `PLMUZMANI_LLM__MODEL` …). Diğer iki uygulama için
+    verilen `TECHRAG_*` ve `SURECUZMANI_*` değişkenleri, BT'nin grup ilkesiyle dağıttığı `…_ORG_SETTINGS` dahil,
+    okunmaz.
+  - Kurum ayarları dosyası `PLMUzmani.kurum-ayarlari.yaml` (Sayısal Tasarım Uzmanı'nınki `kurum-ayarlari.yaml`,
+    Süreç Uzmanı'nınki `SurecUzmani.kurum-ayarlari.yaml`): üç uygulamanın kurum ayarları aynı ağ klasöründe
+    durabilir, biri diğerininkini okumaz ve üzerine yazmaz. Exe'nin yanındaki işaretçi `PLMUzmani.kurum.txt`.
+  - Ortak kütüphane ve kullanım günlüğü klasörlerini her uygulama için ayrı seçin.
+- **Admin dışında da Admin yetkisi:** listede olmayan kullanıcıya indeksleme kutusunda iş bitince çıkan **"Kalite
+  raporunu aç"** düğmesi gösterilmez (kişisel dosyalar indekslenince de çıkıyordu ve Admin'e ait kalite raporunu
+  açıyordu). Süreç Uzmanı'nda yapılan düzeltme; Sayısal Tasarım Uzmanı 0.15.7'de yok.
+- Konu alanları, örnek soru setleri ve cevap kuralları henüz Sayısal Tasarım Uzmanı'ndaki gibidir (donanım arayüz
+  standartları); PLM dokümanlarına uyarlama sonraki sürümlerde.
+- Doğrulanan: bütün testler (`tests/test_side_by_side.py`: uygulama klasörü, Windows iç adları, `TECHRAG_*` ve
+  `SURECUZMANI_*` değişkenlerinin ve `…_ORG_SETTINGS`'in okunmaması, aynı klasörde üç kurum ayarı dosyası, simgenin
+  diğer ikisinin solunda ve üzerlerine binmeden başlaması — 100 % ve 150 % ölçekte; her biri eski davranışa geri
+  alınınca başarısız oluyor; pencere başlığı ve simge iletilerinde yeni ad; simgenin 256 px'te dosyadaki resimle
+  birebir aynı olması, .ico biçimi; kalite raporu düğmesinin yalnızca admin'e çıkması). Exe'ler gerçek bir Windows
+  makinesinde birlikte denenmedi.
+
+---
+
+## Sayısal Tasarım Uzmanı'nın sürüm geçmişi (PLM Uzmanı'nın temeli, 0.1.0 – 0.15.7)
+
+Aşağıdaki sürümler Sayısal Tasarım Uzmanı'na aittir; PLM Uzmanı'nın sürüm numaraları bunlardan bağımsızdır.
 
 ### 0.15.7 — Admin yetkisi kullanıcı adına göre; Düşünme ve aramalar Ayarlar'da
 - **Admin yetkisi:** Admin › Ayarlar › Kurum ayarları'nda yeni alan: **"Admin yetkisi olan kullanıcı adları"** (her

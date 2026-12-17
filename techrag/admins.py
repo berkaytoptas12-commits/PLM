@@ -6,8 +6,9 @@
   to letter case. A local account of the same name on another computer counts too (the chosen way of matching).
 * The list comes only from the organization file (or the copy of it read last time, when its folder cannot be
   reached): a user's own settings, config.yaml or an environment variable cannot set it.
-* No list - no organization settings, or none set there - means everyone, as before 0.15.7: rolling out a version
-  never locks anyone out; the lock starts when an admin saves the organization settings with names in the list.
+* No list - no organization settings, or none set there - means everyone (as in Sayısal Tasarım Uzmanı before
+  0.15.7): rolling out a version never locks anyone out; the lock starts when an admin saves the organization
+  settings with names in the list.
 
 This keeps people from changing shared things by accident or without permission. The app runs on the user's own
 computer under their own account, so it is not a wall against someone who sets out to get around it: what protects

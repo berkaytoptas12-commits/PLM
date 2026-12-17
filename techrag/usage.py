@@ -8,7 +8,8 @@ network share offline) the line goes to a local file in the user's settings fold
 error.
 
 The tokens of a question (toplam_token) are what the models generated for it, thinking included: the same total as
-under the answer's "Süre" breakdown. Up to 0.15.5 a line also held the prompt, generated and thinking tokens and
+under the answer's "Süre" breakdown. In the files of Sayısal Tasarım Uzmanı up to 0.15.5 (the source PLM Uzmanı
+started from; PLM Uzmanı never wrote them) a line also held the prompt, generated and thinking tokens and
 toplam_token was prompt + generated. Such a file is converted once, the next time its user asks: a copy is kept next
 to it (<name>.csv.yedek - not *.csv, so it is not counted again) and the file is rewritten in one step, each old
 line's toplam_token becoming its generated tokens. While the file is open elsewhere (Excel) the conversion waits:
@@ -34,7 +35,8 @@ log = logging.getLogger("techrag.usage")
 
 COLUMNS = ["zaman", "kullanici", "bilgisayar", "soru", "sonuc", "dogrulama", "sure_sn", "toplam_token",
            "model_cagrisi", "token_tahmini", "model"]
-# The layout up to 0.15.5 (toplam_token = prompt + generated there); its generated tokens are this layout's total.
+# The layout of Sayısal Tasarım Uzmanı up to 0.15.5 (toplam_token = prompt + generated there); its generated tokens
+# are this layout's total.
 OLD_COLUMNS = ["zaman", "kullanici", "bilgisayar", "soru", "sonuc", "dogrulama", "sure_sn", "istem_token",
                "uretilen_token", "dusunme_token", "toplam_token", "model_cagrisi", "token_tahmini", "model"]
 BACKUP_SUFFIX = ".yedek"
@@ -147,7 +149,7 @@ class UsageLog:
                "dogrulama": verification, "sure_sn": int(round(seconds)), "toplam_token": t.get("completion", 0),
                "model_cagrisi": t.get("calls", 0), "token_tahmini": "evet" if t.get("estimated") else "hayir",
                "model": model}
-        # the same line in the layout up to 0.15.5, for a file that cannot be converted yet
+        # the same line in the old layout (see OLD_COLUMNS), for a file that cannot be converted yet
         old_row = dict(row, istem_token=t.get("prompt", 0), uretilen_token=t.get("completion", 0),
                        dusunme_token=t.get("reasoning", 0), toplam_token=t.get("prompt", 0) + t.get("completion", 0))
         with _LOCK:

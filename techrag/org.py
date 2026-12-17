@@ -166,7 +166,8 @@ def _clean(data: Any) -> dict:
         out["admins"] = admins
     from techrag.config import upgrade_timeouts
 
-    return upgrade_timeouts(out)   # an organization file exported before 0.15.4 says timeout: 300
+    # an organization file exported by Sayısal Tasarım Uzmanı before 0.15.4 says timeout: 300
+    return upgrade_timeouts(out)
 
 
 def load(user: dict) -> dict:
