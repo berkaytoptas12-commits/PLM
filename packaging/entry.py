@@ -1,4 +1,4 @@
-"""PyInstaller entry point for SayisalTasarimUzmani.exe ("Sayısal Tasarım Uzmanı")."""
+"""PyInstaller entry point for PLMUzmani.exe ("PLM Uzmanı")."""
 import multiprocessing
 
 from techrag.desktop import main

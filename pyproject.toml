@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "techrag"
 version = "0.15.7"
-description = "Sayısal Tasarım Uzmanı: source-grounded, verification-first assistant for hardware interface and design standards"
+description = "PLM Uzmanı: source-grounded, verification-first document assistant"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
