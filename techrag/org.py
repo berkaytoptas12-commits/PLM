@@ -3,13 +3,14 @@ folder (usually the shared library's folder), so that the exe can be handed to o
 
 * Saved from Admin › Ayarlar › "Kurum ayarlarını kaydet": the current model servers and models, answering and
   advanced settings, connection security, the shared library folder (and whether others open it read-only) and the
-  usage log folder go into <folder>/kurum-ayarlari.yaml. The shared API key too when "Ortak API anahtarını da kurum
-  ayarlarına yaz" is ticked (the default): in plain text, so whoever can read the folder can read the key - the
+  usage log folder go into <folder>/PLMUzmani.kurum-ayarlari.yaml (its own name: in the same folder Sayısal Tasarım
+  Uzmanı's file is kurum-ayarlari.yaml, Süreç Uzmanı's SurecUzmani.kurum-ayarlari.yaml). The shared API key too when
+  "Ortak API anahtarını da kurum ayarlarına yaz" is ticked (the default): in plain text, so whoever can read the folder can read the key - the
   folder's permissions are what protect it. Never personal folders. A user who changes the key keeps the change on
   their own computer (stored encrypted for that user); the copy of these settings kept on each computer for the
   days the folder cannot be reached holds the key encrypted, and a user's own settings file never holds the
   organization's key (only a fingerprint of it, to notice a later change).
-* Found, in this order: the TECHRAG_ORG_SETTINGS environment variable (IT can set it), a one-line pointer file next
+* Found, in this order: the PLMUZMANI_ORG_SETTINGS environment variable (IT can set it), a one-line pointer file next
   to the exe (PLMUzmani.kurum.txt, written when the settings are saved, handed out with the exe), or the
   folder the user gave when the app asked once at first start.
 * Applied as defaults: built-in defaults < organization settings < the user's own settings < environment. Nothing is
@@ -41,7 +42,10 @@ from techrag.config import Config, write_text_atomic
 
 log = logging.getLogger("techrag.org")
 
-ORG_FILE = "kurum-ayarlari.yaml"
+# Own name in the shared folder: Sayısal Tasarım Uzmanı (same source) writes kurum-ayarlari.yaml and Süreç Uzmanı
+# SurecUzmani.kurum-ayarlari.yaml, and an admin may well pick the same folder for all of them; no app then reads or
+# overwrites another's organization settings.
+ORG_FILE = "PLMUzmani.kurum-ayarlari.yaml"
 POINTER_FILE = "PLMUzmani.kurum.txt"
 CACHE_FILE = "kurum-ayarlari.cache.yaml"
 
@@ -95,8 +99,8 @@ def same(section: str, key: str, a: Any, b: Any) -> bool:
 
 
 def pointer_path() -> Optional[Path]:
-    """The pointer file next to the exe (TECHRAG_ORG_POINTER overrides it, for tests and odd installs)."""
-    override = os.environ.get("TECHRAG_ORG_POINTER")
+    """The pointer file next to the exe (PLMUZMANI_ORG_POINTER overrides it, for tests and odd installs)."""
+    override = os.environ.get("PLMUZMANI_ORG_POINTER")
     if override:
         return Path(override)
     if getattr(sys, "frozen", False):
@@ -111,7 +115,7 @@ def org_file(where: str | Path) -> Path:
 
 
 def locate(user: dict) -> tuple[Optional[Path], str]:
-    env = os.environ.get("TECHRAG_ORG_SETTINGS", "").strip()
+    env = os.environ.get("PLMUZMANI_ORG_SETTINGS", "").strip()
     if env:
         return org_file(env), "env"
     ptr = pointer_path()

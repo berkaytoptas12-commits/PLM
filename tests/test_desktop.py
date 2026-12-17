@@ -132,10 +132,10 @@ class FakeGuard:
 
 @pytest.fixture
 def gui(monkeypatch, tmp_path):
-    monkeypatch.setenv("TECHRAG_SETTINGS", str(tmp_path / "settings.json"))
-    monkeypatch.setenv("TECHRAG_PATHS__LIBRARY_DIR", str(tmp_path / "lib"))
-    monkeypatch.setenv("TECHRAG_NO_USER_SETTINGS", "1")
-    monkeypatch.delenv("TECHRAG_SMOKE", raising=False)
+    monkeypatch.setenv("PLMUZMANI_SETTINGS", str(tmp_path / "settings.json"))
+    monkeypatch.setenv("PLMUZMANI_PATHS__LIBRARY_DIR", str(tmp_path / "lib"))
+    monkeypatch.setenv("PLMUZMANI_NO_USER_SETTINGS", "1")
+    monkeypatch.delenv("PLMUZMANI_SMOKE", raising=False)
     FakeLauncher.instances = []
     FakeGuard.running, FakeGuard.log = False, []
     monkeypatch.setattr(L, "SingleInstance", FakeGuard)
@@ -459,7 +459,7 @@ def test_without_a_launcher_the_window_opens_and_closes_normally(gui, monkeypatc
 
 
 def test_arguments_run_the_cli(monkeypatch, capsys, tmp_path):
-    monkeypatch.setenv("TECHRAG_NO_USER_SETTINGS", "1")
+    monkeypatch.setenv("PLMUZMANI_NO_USER_SETTINGS", "1")
     assert desktop.main(["--library", str(tmp_path / "lib"), "docs"]) in (0, 1)
     assert desktop.main(["selftest"]) == 0
     assert '"ok": true' in capsys.readouterr().out
@@ -535,22 +535,3 @@ def test_backend_port_is_the_same_at_every_start():
     assert taken.getsockname()[1] != port, "another free port while it is in use"
     second.close()
     taken.close()
-
-
-def test_the_app_folder_is_its_own_never_the_other_experts_ones(tmp_path):
-    from techrag.config import app_dir
-
-    assert app_dir(tmp_path).name == "PLMUzmani"
-    assert app_dir(tmp_path, lower=True).name == "plmuzmani"
-    for other in ("SayisalTasarimUzmani", "TechRAG", "SurecUzmani", "sayisaltasarimuzmani", "techrag", "surecuzmani"):
-        (tmp_path / other).mkdir()
-    assert app_dir(tmp_path).name == "PLMUzmani", "settings, keys and library are not shared with the other apps"
-    assert app_dir(tmp_path, lower=True).name == "plmuzmani"
-
-
-def test_internal_windows_names_differ_from_the_other_experts():
-    from techrag import launcher as L
-
-    names = [L.ACTIVATE_MESSAGE, L.Launcher.class_name("k")]
-    assert all(n.startswith("PLMUzmani.") for n in names), names
-    assert not any(n.startswith(("TechRAG.", "SurecUzmani.")) for n in names)

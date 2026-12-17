@@ -206,10 +206,34 @@ de kurum anahtarına döner. Model listesi sunucunun `/v1/models` ucundan **otom
 Ayarlar `%APPDATA%\PLMUzmani\settings.json` dosyasına yazılır; API anahtarları **Windows DPAPI** ile kullanıcı
 hesabına bağlı şifrelenir.
 
-PLM Uzmanı yalnızca kendi `PLMUzmani` klasörlerini kullanır: aynı bilgisayardaki Sayısal Tasarım Uzmanı'nın
-(`SayisalTasarimUzmani`, eski `TechRAG`) ve Süreç Uzmanı'nın (`SurecUzmani`) klasörleri okunmaz ve değiştirilmez.
-Ayarlar, API anahtarları, kütüphane, sohbetler ve günlük her uygulamada ayrıdır; tek örnek kilidi de ayrı olduğundan
-birini açmak diğerinin penceresini öne getirmez. Python paketi (`techrag`) ve komut satırı adı teknik ad olarak kaldı.
+### 2.3.1 Sayısal Tasarım Uzmanı ve Süreç Uzmanı ile aynı bilgisayarda
+
+PLM Uzmanı, Sayısal Tasarım Uzmanı'nın kaynak kodundan başlatıldı (Süreç Uzmanı gibi); üç uygulama aynı bilgisayarda,
+aynı Windows oturumunda **aynı anda** çalışır ve birbirinin hiçbir şeyini kullanmaz:
+
+| Ne | PLM Uzmanı | Süreç Uzmanı | Sayısal Tasarım Uzmanı |
+|---|---|---|---|
+| Ayarlar, API anahtarları, günlük, sohbetler, pencere durumu | `%APPDATA%\PLMUzmani` | `%APPDATA%\SurecUzmani` | `%APPDATA%\SayisalTasarimUzmani` (veya eski `TechRAG`) |
+| Varsayılan kütüphane, kişisel klasör | `%USERPROFILE%\PLMUzmani\…` | `%USERPROFILE%\SurecUzmani\…` | `%USERPROFILE%\SayisalTasarimUzmani\…` |
+| Yerel kopya (ağdaki kütüphane), WebView2 verisi | `%LOCALAPPDATA%\PLMUzmani`, `%APPDATA%\PLMUzmani\webview` | kendi klasörleri | kendi klasörleri |
+| Tek örnek kilidi, simge penceresi, "sohbeti aç" iletisi | `PLMUzmani.…` | `SurecUzmani.…` | `TechRAG.…` |
+| Arka uç portu (127.0.0.1) | ayar klasöründen türetilir, farklıdır; doluysa boş bir port | aynı kural | aynı kural |
+| Ortam değişkenleri | `PLMUZMANI_*` | `SURECUZMANI_*` | `TECHRAG_*` |
+| Kurum ayarları dosyası (ortak klasörde) | `PLMUzmani.kurum-ayarlari.yaml` | `SurecUzmani.kurum-ayarlari.yaml` | `kurum-ayarlari.yaml` |
+| Exe'nin yanındaki işaretçi | `PLMUzmani.kurum.txt` | `SurecUzmani.kurum.txt` | `SayisalTasarimUzmani.kurum.txt` |
+| Ekrandaki simge (ilk açılış) | sağ altta, Süreç Uzmanı'nınkinin solunda | sağ altta, Sayısal Tasarım Uzmanı'nınkinin solunda | sağ alt köşede |
+
+* Birini açmak diğerlerinin penceresini öne getirmez; birinden çıkmak diğerlerini etkilemez.
+* Diğer iki uygulamanın klasörleri, ortam değişkenleri (`TECHRAG_*`, `SURECUZMANI_*`; BT grup ilkesiyle verilmiş olsa
+  bile) ve kurum ayarları dosyaları **okunmaz ve değiştirilmez**. Üç uygulamanın kurum ayarları aynı ağ klasöründe
+  durabilir; her biri yalnızca kendi dosyasını yazar ve okur.
+* Üç simge ilk açılışta sağdan sola yan yanadır: Sayısal Tasarım Uzmanı, Süreç Uzmanı, PLM Uzmanı (aralarında
+  12 DIP). Sürüklenen simgenin yeri her uygulamada ayrı hatırlanır.
+* **Ortak kütüphane ve kullanım günlüğü klasörlerini** her uygulama için ayrı seçin: aynı kütüphane klasörü aynı
+  indeksi paylaşmak, aynı günlük klasörü uygulamaların sorularının aynı `<kullanıcı>.csv` dosyasına yazılması
+  demektir.
+* Python paketi (`techrag`) ve komut satırı adı teknik ad olarak kaldı; exe'ler birbirinden bağımsızdır. Geliştirme
+  ortamında depolar aynı Python ortamına kurulursa aynı paket adı çakışır; her biri için ayrı sanal ortam kullanın.
 
 ### 2.4 Kurum ayarları (exe'yi başkalarına verirken)
 
@@ -219,7 +243,7 @@ başkasına verince ayarlar onunla gitmez. Bunun için ayarlar bir kez **ortak b
 1. Kendi bilgisayarınızda her şeyi ayarlayıp kaydedin (Ayarlar ve Admin › Ayarlar), ortak kütüphaneyi ağ yolundan
    açın (`\\sunucu\paylasim\library`).
 2. **Admin › Ayarlar › Kurum ayarları**: klasörü seçin (ör. ortak kütüphane klasörü) ve **Kurum ayarlarını
-   kaydet**. Klasöre `kurum-ayarlari.yaml` yazılır: model sunucuları ve modeller, düşünme/araç/cevaplama ve gelişmiş
+   kaydet**. Klasöre `PLMUzmani.kurum-ayarlari.yaml` yazılır: model sunucuları ve modeller, düşünme/araç/cevaplama ve gelişmiş
    ayarlar, bağlantı güvenliği, ortak kütüphane klasörü (ve **diğer kullanıcıların onu salt-okunur açması**,
    varsayılan işaretli), kullanım günlüğü klasörü ve **"Ortak API anahtarını da kurum ayarlarına yaz"** işaretliyse
    (varsayılan işaretli) **ortak API anahtarı**. Anahtar dosyaya **düz metin** olarak yazılır: klasörü okuyabilen
@@ -259,7 +283,7 @@ başkasına verince ayarlar onunla gitmez. Bunun için ayarlar bir kez **ortak b
   saklanır ve uygulanmaz (API anahtarı hariç: onun yalnızca değiştirildiği ve ne zaman değiştirildiği tutulur). **Admin › Ayarlar**'daki kurum ayarları satırı o açılışta hangi ayarların değiştiğini söyler.
 * **Yeni ayarlar uygulama yeniden başlayınca okunur.** Sohbet penceresinin ✕ düğmesi uygulamadan çıkmaz, exe'ye yeniden
   çift tıklamak da çalışan uygulamayı öne getirir; tam çıkış: simgeye sağ tık → **Uygulamadan çık**.
-* **Bulunma sırası:** `TECHRAG_ORG_SETTINGS` ortam değişkeni (BT grup ilkesiyle verebilir; klasör veya dosya yolu) →
+* **Bulunma sırası:** `PLMUZMANI_ORG_SETTINGS` ortam değişkeni (BT grup ilkesiyle verebilir; klasör veya dosya yolu) →
   exe'nin yanındaki `PLMUzmani.kurum.txt` → ilk açılışta verilen klasör. Hiçbiri yoksa ve uygulama hiç
   ayarlanmamışsa ilk açılışta bir kez "Kurum ayarları nerede?" diye sorulur ("Kurum ayarı kullanmıyorum" da
   seçilebilir).
@@ -554,7 +578,8 @@ Sekmeler:
 
 ### Açılış: sohbet simgesi
 
-* `PLMUzmani.exe` açılınca önce ekranın sağ alt köşesinde (görev çubuğunun üstünde) küçük bir
+* `PLMUzmani.exe` açılınca önce ekranın sağ altında (görev çubuğunun üstünde, Süreç Uzmanı'nın simgesinin yerinin
+  hemen solunda; bkz. §2.3.1) küçük bir
   **simge** belirir: kömür grisi bir daire üzerinde, dört aşama düğümlü bir yaşam döngüsü halkasının ortasında bronz
   bir küp; "Yapay Zeka Asistanları" menüsündeki simgelerle aynı biçemde (`techrag/resources/plm.png`; uygulamanın içinde
   her monitörün ölçeğine küçültülür, internetten bir şey indirilmez, köşeleri saydamdır). Exe'nin simgesi de budur. Simge normal pencerelerin üzerinde kalır ama klavye odağını
@@ -886,7 +911,7 @@ techrag/
   desktop.py       exe giriş noktası: tek örnek, süreç içi FastAPI, gizli açılan pywebview sohbet penceresi,
                    gizle/göster, güvenli çıkış; argümanla CLI
   mirror.py        ağdaki salt-okunur kütüphanenin indeksinin yerel kopyası, açılışta güncellik denetimi
-  org.py           kurum ayarları: ortak klasördeki kurum-ayarlari.yaml, exe'nin yanındaki işaretçi, yerel kopya
+  org.py           kurum ayarları: ortak klasördeki PLMUzmani.kurum-ayarlari.yaml, exe'nin yanındaki işaretçi, yerel kopya
   icon.py          uygulamanın simgesi (resources/plm.png): PNG çözme ve ölçekleme (numpy),
                    derlemede exe'nin .ico'su olarak yazılır
   launcher.py      masaüstü simgesi (Win32 katmanlı pencere, DPI/çoklu monitör, sağ tık menüsü, aç/gizle için

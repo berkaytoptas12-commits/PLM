@@ -20,8 +20,8 @@ OWN_KEY = "own-key-CCCC-3333"
 
 @pytest.fixture()
 def user_settings(tmp_path, monkeypatch):
-    monkeypatch.setenv("TECHRAG_SETTINGS", str(tmp_path / "me" / "settings.json"))
-    monkeypatch.delenv("TECHRAG_NO_USER_SETTINGS", raising=False)
+    monkeypatch.setenv("PLMUZMANI_SETTINGS", str(tmp_path / "me" / "settings.json"))
+    monkeypatch.delenv("PLMUZMANI_NO_USER_SETTINGS", raising=False)
     return tmp_path / "me" / "settings.json"
 
 

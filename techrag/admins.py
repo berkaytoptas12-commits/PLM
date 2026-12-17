@@ -1,4 +1,4 @@
-"""Who may use Admin: the user names in the organization settings ("admins:" in kurum-ayarlari.yaml).
+"""Who may use Admin: the user names in the organization settings ("admins:" in PLMUzmani.kurum-ayarlari.yaml).
 
 * The user name is the Windows account the app runs under, asked from Windows (GetUserNameW) - not the USERNAME
   environment variable, which anyone can set before starting the app.

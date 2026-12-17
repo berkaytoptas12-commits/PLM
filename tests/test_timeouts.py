@@ -15,9 +15,9 @@ from techrag.settings import load_user_settings
 
 @pytest.fixture()
 def user_settings(tmp_path, monkeypatch):
-    monkeypatch.setenv("TECHRAG_SETTINGS", str(tmp_path / "me" / "settings.json"))
-    monkeypatch.delenv("TECHRAG_NO_USER_SETTINGS", raising=False)
-    monkeypatch.delenv("TECHRAG_ORG_SETTINGS", raising=False)
+    monkeypatch.setenv("PLMUZMANI_SETTINGS", str(tmp_path / "me" / "settings.json"))
+    monkeypatch.delenv("PLMUZMANI_NO_USER_SETTINGS", raising=False)
+    monkeypatch.delenv("PLMUZMANI_ORG_SETTINGS", raising=False)
     org._reset()
     return tmp_path / "me" / "settings.json"
 
@@ -43,7 +43,7 @@ def test_an_organization_file_of_an_earlier_version_gets_the_new_wait(tmp_path, 
     org.save(share, old)
     saved = yaml.safe_load((share / org.ORG_FILE).read_text(encoding="utf-8"))
     assert saved["llm"]["timeout"] == LEGACY_TIMEOUT, "the file really holds the old default"
-    monkeypatch.setenv("TECHRAG_ORG_SETTINGS", str(share / org.ORG_FILE))
+    monkeypatch.setenv("PLMUZMANI_ORG_SETTINGS", str(share / org.ORG_FILE))
     cfg = load_config()
     assert org.STATUS["loaded"]
     assert (cfg.llm.timeout, cfg.vision.timeout, cfg.embedding.timeout) == (REQUEST_TIMEOUT,) * 3

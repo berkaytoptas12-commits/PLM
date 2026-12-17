@@ -19,7 +19,7 @@ Keep the coaxial cable between the probe and the scope below 1.5 m for the ZQX7 
 
 @pytest.fixture()
 def client(cfg, engine, tmp_path, monkeypatch):
-    monkeypatch.setenv("TECHRAG_SETTINGS", str(tmp_path / "settings.json"))
+    monkeypatch.setenv("PLMUZMANI_SETTINGS", str(tmp_path / "settings.json"))
     with TestClient(create_app(cfg, engine, warmup=False, desktop=True)) as c:
         yield c
 

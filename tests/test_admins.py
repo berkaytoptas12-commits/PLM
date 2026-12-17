@@ -1,4 +1,5 @@
-"""Admin rights (0.15.7): the organization settings name the users who may use Admin ("admins:" in kurum-ayarlari.yaml).
+"""Admin rights (0.15.7): the organization settings name the users who may use Admin ("admins:" in
+PLMUzmani.kurum-ayarlari.yaml).
 Names match without the domain part and letter case; no list means everyone (as before); only the organization file
 sets the list; the server refuses Admin's operations to the others while the Settings window, asking and the user's
 own things stay open; an admin cannot save a list that locks themselves out."""
@@ -59,8 +60,8 @@ def test_the_current_account_is_the_operating_systems():
 
 @pytest.fixture()
 def user_settings(tmp_path, monkeypatch):
-    monkeypatch.setenv("TECHRAG_SETTINGS", str(tmp_path / "me" / "settings.json"))
-    monkeypatch.delenv("TECHRAG_NO_USER_SETTINGS", raising=False)
+    monkeypatch.setenv("PLMUZMANI_SETTINGS", str(tmp_path / "me" / "settings.json"))
+    monkeypatch.delenv("PLMUZMANI_NO_USER_SETTINGS", raising=False)
     return tmp_path / "me" / "settings.json"
 
 
@@ -71,7 +72,7 @@ def test_only_the_organization_file_sets_the_list(tmp_path, user_settings, monke
     assert admins.admin_list() == [], "a user's own settings cannot make them an admin"
     share = _share_with(tmp_path, ["boss", "Ali"])
     org._reset()
-    monkeypatch.setenv("TECHRAG_ORG_SETTINGS", str(share))
+    monkeypatch.setenv("PLMUZMANI_ORG_SETTINGS", str(share))
     load_config()                                              # another user's app reads the organization file
     assert admins.admin_list() == ["boss", "Ali"]
     _as(monkeypatch, "me")
@@ -83,7 +84,7 @@ def test_only_the_organization_file_sets_the_list(tmp_path, user_settings, monke
 def test_the_copy_read_last_keeps_the_list_when_the_folder_is_away(tmp_path, user_settings, monkeypatch):
     share = _share_with(tmp_path, ["boss"])
     org._reset()
-    monkeypatch.setenv("TECHRAG_ORG_SETTINGS", str(share))
+    monkeypatch.setenv("PLMUZMANI_ORG_SETTINGS", str(share))
     load_config()
     assert (settings_path().parent / org.CACHE_FILE).exists()
     (share / org.ORG_FILE).unlink()                            # the network folder cannot be reached
@@ -98,7 +99,7 @@ def test_an_edited_file_with_an_empty_list_means_everyone(tmp_path, user_setting
     assert "admins" not in data
     (share / org.ORG_FILE).write_text(yaml.safe_dump(dict(data, admins="")), encoding="utf-8")
     org._reset()
-    monkeypatch.setenv("TECHRAG_ORG_SETTINGS", str(share))
+    monkeypatch.setenv("PLMUZMANI_ORG_SETTINGS", str(share))
     load_config()
     _as(monkeypatch, "anyone")
     assert admins.admin_list() == [] and admins.is_admin()
@@ -108,7 +109,7 @@ def test_an_edited_file_with_an_empty_list_means_everyone(tmp_path, user_setting
 
 @pytest.fixture()
 def client(cfg, engine, tmp_path, monkeypatch):
-    monkeypatch.setenv("TECHRAG_SETTINGS", str(tmp_path / "settings.json"))
+    monkeypatch.setenv("PLMUZMANI_SETTINGS", str(tmp_path / "settings.json"))
     with TestClient(create_app(cfg, engine, warmup=False, desktop=True)) as c:
         yield c
 
