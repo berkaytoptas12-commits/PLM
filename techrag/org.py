@@ -1,14 +1,14 @@
 """Organization settings ("kurum ayarları"): the defaults every user of the app gets, kept in one file on a shared
 folder (usually the shared library's folder), so that the exe can be handed to others without setting it up again.
 
-* Saved from Admin › Ayarlar › "Kurum ayarlarını kaydet": the current model servers and models, answering and
-  advanced settings, connection security, the shared library folder (and whether others open it read-only) and the
-  usage log folder go into <folder>/PLMUzmani.kurum-ayarlari.yaml (its own name: in the same folder Sayısal Tasarım
-  Uzmanı's file is kurum-ayarlari.yaml, Süreç Uzmanı's SurecUzmani.kurum-ayarlari.yaml). The shared API key too when
-  "Ortak API anahtarını da kurum ayarlarına yaz" is ticked (the default): in plain text, so whoever can read the folder can read the key - the
-  folder's permissions are what protect it. Never personal folders. A user who changes the key keeps the change on
-  their own computer (stored encrypted for that user); the copy of these settings kept on each computer for the
-  days the folder cannot be reached holds the key encrypted, and a user's own settings file never holds the
+* Saved from Admin › Ayarlar › "Kurum ayarlarını kaydet": the current model servers and models, answering and advanced
+  settings, connection security, the shared library folder (and whether others open it read-only) and the usage log
+  folder go into <folder>/PLMUzmani.kurum-ayarlari.yaml (its own name: in the same folder Sayısal Tasarım Uzmanı's file
+  is kurum-ayarlari.yaml, Süreç Uzmanı's SurecUzmani.kurum-ayarlari.yaml). The shared API key too when "Ortak API
+  anahtarını da kurum ayarlarına yaz" is ticked (the default): in plain text, so whoever can read the folder can read
+  the key - the folder's permissions are what protect it. Never personal folders. A user who changes the key keeps the
+  change on their own computer (stored encrypted for that user); the copy of these settings kept on each computer for
+  the days the folder cannot be reached holds the key encrypted, and a user's own settings file never holds the
   organization's key (only a fingerprint of it, to notice a later change).
 * Found, in this order: the PLMUZMANI_ORG_SETTINGS environment variable (IT can set it), a one-line pointer file next
   to the exe (PLMUzmani.kurum.txt, written when the settings are saved, handed out with the exe), or the

@@ -223,10 +223,10 @@ class PressTracker:
 
 # ------------------------------------------------------------------------------------------- drawing
 def render_icon(size: int, hover: bool = False) -> bytes:
-    """Premultiplied BGRA pixels (top-down) of the launcher: the app's icon (techrag.icon - the PLM Uzmanı
-    disc, in the style of the department's "Yapay Zeka Asistanları" launcher icons), scaled to the monitor's pixel size. The
-    corners are fully transparent (click-through); the disc is opaque, so all of it is the click target. Hover lifts
-    the picture a little towards white."""
+    """Premultiplied BGRA pixels (top-down) of the launcher: the app's icon (techrag.icon - the PLM Uzmanı disc, in the
+    style of the department's "Yapay Zeka Asistanları" launcher icons), scaled to the monitor's pixel size. The corners
+    are fully transparent (click-through); the disc is opaque, so all of it is the click target. Hover lifts the picture
+    a little towards white."""
     import numpy as np
 
     from techrag.icon import icon_premultiplied
